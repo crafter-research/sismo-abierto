@@ -150,7 +150,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </footer>
         </ThemeProvider>
         <Analytics />
-        <SpeedInsights />
+        <SpeedInsights sampleRate={0.1} />
       </body>
     </html>
   );

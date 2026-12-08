@@ -75,7 +75,7 @@ describe("visibilidad de los reclamos", () => {
     for (const claim of claims) {
       const prediction = await getPrediction(claim.predictionId);
       if (!prediction) throw new Error(`falta ${claim.predictionId}`);
-      if (Date.parse(prediction.deadlineEndLima) > Date.now()) {
+      if (scoreClaim(claim, prediction).publishedBeforeWindowClosed) {
         abiertos.push(claim.predictionId);
       }
     }
