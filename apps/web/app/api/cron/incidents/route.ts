@@ -1,5 +1,6 @@
 import { getDefaultIncidentStore, syncIncidentSeismic } from "@sismo/incidents";
 import { NextResponse } from "next/server";
+import { runIncidentSync } from "@/lib/incidents-cron";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -15,10 +16,5 @@ export async function GET(request: Request) {
       { status: 503 },
     );
   }
-  const version = await syncIncidentSeismic();
-  return NextResponse.json({
-    ranAt: new Date().toISOString(),
-    versionId: version?.id ?? null,
-    observedAt: version?.observedAt ?? null,
-  });
+  return runIncidentSync(syncIncidentSeismic);
 }
